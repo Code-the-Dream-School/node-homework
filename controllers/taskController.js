@@ -89,6 +89,13 @@ async function index(req, res) {
     where: whereClause,
   });
 
+  //Handle no matching tasks
+  if (totalTasks === 0) {
+    return res.status(404).json({
+      message: "No tasks found",
+    });
+  }
+
   //Build pagination object with complete metadata
   const pagination = {
     page: page,
@@ -127,7 +134,7 @@ async function show(req, res) {
           name: true,
           email: true,
         },
-      }
+      },
     },
   });
 
@@ -221,7 +228,7 @@ async function bulkCreate(req, res, next) {
     });
     return res.status(201).json({
       tasksCreated: result.count,
-      totalRequested: preparedTasks.length
+      totalRequested: preparedTasks.length,
     });
   } catch (error) {
     return next(error);
